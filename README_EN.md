@@ -51,6 +51,7 @@ Entry-level null guards are injected into **all 19 overrides** (a null argument 
 - `HereticServant` (v1.1.1: RevelationFix's cultist — the verified real-world crash caller, see below)
 - `MaverickServant`, `ApostleServant` (v1.2.1: the other two RevelationFix servants with the same shape; `MaverickServant` is reachable through the inherited Cultist alertSameType goal, `ApostleServant` is currently unreachable and guarded defensively)
 - `IfritClone`, `MurmurServant`, `MurmurServantHead` (v1.2.1: entry guards for the optional goety_supreme / goetyominous add-ons; all three are currently unreachable and guarded defensively. They use string targets, so there is no compile-time add-on dependency — if an add-on is absent, soft mode only logs a warning)
+- `IllagerWitch`, `IllagerWitchServant` (v1.2.2: the two witch mobs from Goety: Witch Source 2.0.104. Both call `entity.getTeam()` before any null check and both receive null from `HurtByTargetGoal.alertOthers` — the former registers `setAlertOthers()` directly, the latter inherits it from `AbstractIllagerServant`. String targets again, so a warning-only skip when the add-on is absent)
 
 A null entity can never be an ally, so returning false is safe and correct; **checks on valid entities are completely unaffected — zero side effects**. Mixin-only, contains no Goety code.
 
@@ -89,7 +90,7 @@ Redirects the **single** `Entity.m_20254_(I)` call in `HellBlast$1.explodeHurt` 
 
 ## Installation
 
-- Requires **Forge 1.20.1 (47.x)** + **Goety 2.5.49+** (all 28 patch targets verified on 2.5.49.3 / 2.5.55.4 / 2.5.57.0 / 2.5.58.4; real-machine tested on 2.5.55.4 and 2.5.57.0)
+- Requires **Forge 1.20.1 (47.x)** + **Goety 2.5.49+** (the 28 Goety patch targets verified on 2.5.49.3 / 2.5.55.4 / 2.5.57.0 / 2.5.58.4; real-machine tested on 2.5.55.4 and 2.5.57.0. Two further optional add-on targets are listed above)
 - Drop the release jar (see Releases) into the `mods` folder (**replace the old goetyownedfix-1.0.0 / 1.1.0 / 1.1.1 / 1.1.2 — do not install both**)
 - v1.2.0 already includes `goetyhellblastfix`: **delete `goetyhellblastfix-0.0.2.jar` if you had it installed**
 - Install on **both client and server** (for integrated servers, the machine hosting the save must have it)
@@ -127,6 +128,7 @@ When packaging: `META-INF/MANIFEST.MF` must contain `MixinConfigs: mixins.goetyo
 
 ## Changelog
 
+- **1.2.2**: added entry guards for Goety: Witch Source's `IllagerWitch` and `IllagerWitchServant` (both dereference the argument before any null check and both receive null from alertOthers); 30 patch targets in total
 - **1.2.1**: added entry guards for the other two same-shaped RevelationFix servants — `MaverickServant` (inherits the Cultist `HurtByTargetGoal` with alertSameType enabled, so the same NPE is reproducible) and `ApostleServant` (currently unreachable, guarded defensively); string-target guards were also added for the optional add-ons — `IfritClone` (goety_supreme) and `MurmurServant` / `MurmurServantHead` (goetyominous) — with no compile-time dependency and a warning-only skip when absent; 28 patch targets in total
 - **1.2.0**: merged the HellBlast fix from `goetyhellblastfix` 0.0.2 (null-owner guard in `HellBlast$1.explodeHurt`), 23 patch targets in total; added `build.ps1` (version read from `mods.toml`, no more file-name/metadata drift)
 - **1.1.2**: **modId changed from `goetyfix` to `goetyownedfix`** (mixin config renamed to `mixins.goetyownedfix.json`) — resolves a modId conflict with the unrelated "Goety Fix" memory-leak mod, so both can now load together; the Goety dependency floor was also lowered from 2.5.56 to **2.5.49** (all patch targets verified on 2.5.49.3 / 2.5.55.4)

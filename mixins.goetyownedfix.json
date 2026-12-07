@@ -20,6 +20,8 @@
     "HostileRedstoneMonstrosityNullGuardMixin",
     "HuntingIllagerEntityNullGuardMixin",
     "IfritCloneNullGuardMixin",
+    "IllagerWitchNullGuardMixin",
+    "IllagerWitchServantNullGuardMixin",
     "IrkNullGuardMixin",
     "MaverickServantNullGuardMixin",
     "MobUtilNullGuardMixin",

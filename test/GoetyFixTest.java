@@ -33,6 +33,8 @@ public class GoetyFixTest {
         "llxj.goetyfix.mixin.HostileRedstoneMonstrosityNullGuardMixin",
         "llxj.goetyfix.mixin.HuntingIllagerEntityNullGuardMixin",
         "llxj.goetyfix.mixin.IfritCloneNullGuardMixin",
+        "llxj.goetyfix.mixin.IllagerWitchNullGuardMixin",
+        "llxj.goetyfix.mixin.IllagerWitchServantNullGuardMixin",
         "llxj.goetyfix.mixin.IrkNullGuardMixin",
         "llxj.goetyfix.mixin.MurmurServantNullGuardMixin",
         "llxj.goetyfix.mixin.MurmurServantHeadNullGuardMixin",

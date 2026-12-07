@@ -51,6 +51,7 @@ Goety 的多个实体类重写了 `isAlliedTo(Entity)`（SRG: `m_7307_`）。当
 - `HereticServant`（v1.1.1 新增：RevelationFix 的异教徒，实际崩溃调用方，见下）
 - `MaverickServant`、`ApostleServant`（v1.2.1 新增：RevelationFix 另外两个同构仆从，入口判空；`MaverickServant` 经 Cultist 的 alertSameType 目标可达，`ApostleServant` 当前不可达，属防御性对齐）
 - `IfritClone`、`MurmurServant`、`MurmurServantHead`（v1.2.1 新增：可选附属 goety_supreme / goetyominous 的入口判空；三者当前均不可达，属防御性对齐。用字符串 target 编写，不引入附属编译依赖，未安装时软模式只留一条告警）
+- `IllagerWitch`、`IllagerWitchServant`（v1.2.2 新增：Goety: Witch Source 2.0.104 的两个女巫生物，入口判空。两者都在判空之前执行 `entity.getTeam()`，且都会从 `HurtByTargetGoal.alertOthers` 收到 null——前者直接注册 `setAlertOthers()`，后者经父类 `AbstractIllagerServant` 继承；同样用字符串 target，未装该附属时只告警）
 
 null 不可能是盟友，返回 false 安全且正确；**对有效实体的判断完全不受影响**，零副作用。mixin-only，不含任何 Goety 代码。
 
@@ -88,7 +89,7 @@ java.lang.NullPointerException: Cannot invoke "net.minecraft.world.entity.Entity
 
 ## 安装
 
-- 需要 **Forge 1.20.1 (47.x)** + **Goety 2.5.49+**（28 个补丁目标已在 2.5.49.3 / 2.5.55.4 / 2.5.57.0 / 2.5.58.4 上逐一核对；实机验证于 2.5.55.4 与 2.5.57.0）
+- 需要 **Forge 1.20.1 (47.x)** + **Goety 2.5.49+**（Goety 本体的 28 个补丁目标已在 2.5.49.3 / 2.5.55.4 / 2.5.57.0 / 2.5.58.4 上逐一核对；实机验证于 2.5.55.4 与 2.5.57.0。另有 2 个可选附属目标，见上）
 - 把发布版 jar 丢进 `mods` 文件夹即可（**替换旧版 goetyownedfix-1.0.0 / 1.1.0 / 1.1.1 / 1.1.2，不要同时装**）
 - v1.2.0 已合并 `goetyhellblastfix`，**装过 `goetyhellblastfix-0.0.2.jar` 的请删掉它**，避免重复加载
 - 与 RevelationFix / Goety:Revelation / Goety 各附属共存，无冲突
@@ -126,6 +127,7 @@ java.lang.NullPointerException: Cannot invoke "net.minecraft.world.entity.Entity
 
 ## 版本历史
 
+- **1.2.2**：新增 Goety: Witch Source 的 `IllagerWitch` / `IllagerWitchServant` 入口守卫（两者都在判空前解引用参数，且都能从 alertOthers 收到 null），补丁目标总数 30
 - **1.2.1**：补齐 RevelationFix 另两个同构仆从的入口守卫——`MaverickServant`（经继承的 Cultist `HurtByTargetGoal` 开启 alertSameType，可复现同类 NPE）与 `ApostleServant`（当前不可达，防御性对齐）；另为可选附属 goety_supreme 的 `IfritClone` 与 goetyominous 的 `MurmurServant` / `MurmurServantHead` 加了字符串 target 守卫（无编译期依赖、未装只告警），补丁目标总数 28
 - **1.2.0**：合并 `goetyhellblastfix` 0.0.2 的狱焰修复（`HellBlast$1.explodeHurt` 空归属者守卫），补丁目标总数 23；新增 `build.ps1`（版本号从 `mods.toml` 读取，杜绝文件名与元数据版本漂移）
 - **1.1.2**：**modId 由 `goetyfix` 改为 `goetyownedfix`**（mixin 配置同步改名为 `mixins.goetyownedfix.json`）——解决与「Goety Fix」内存修复模组的 modId 冲突，两者现在可以同时加载；同时把 Goety 依赖下限从 2.5.56 放宽到 **2.5.49**（补丁目标已在 2.5.49.3 / 2.5.55.4 上逐一核对）
